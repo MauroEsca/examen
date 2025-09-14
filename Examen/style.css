@@ -1,0 +1,138 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "menu header"
+    "menu main"
+    "menu footer";
+  min-height: 100vh;
+}
+
+
+.menu {
+  grid-area: menu;
+  background: #1e293b;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.menu .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.menu nav ul {
+  list-style: none;
+}
+
+.menu nav ul li {
+  margin: 15px 0;
+}
+
+.menu nav ul li a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.menu nav ul li a:hover {
+  color: #38bdf8;
+}
+
+
+main {
+  grid-area: main;
+  padding: 20px;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.section h2 {
+  margin-bottom: 15px;
+  color: #1e293b;
+}
+
+.grid-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.grid-galeria img {
+  width: 100%;
+  height: auto;
+  filter: grayscale(100%);
+  transition: all 0.5s ease;
+  border-radius: 8px;
+}
+
+.grid-galeria img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+.footer {
+  grid-area: footer;
+  background: #1e293b;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.footer a {
+  color: #38bdf8;
+  text-decoration: none;
+  margin-right: 10px;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "menu"
+      "main"
+      "footer";
+  }
+
+  .menu {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .menu nav ul {
+    display: flex;
+    gap: 15px;
+  }
+
+  .menu nav ul li {
+    margin: 0;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
